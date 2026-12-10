@@ -13,11 +13,15 @@ and how to build one.
 |---|---|
 | ![The real unit](docs/images/real_unit.jpg) | ![Exploded](docs/images/showcase_exploded.jpg) |
 
-| Section A-A: knob, display, Pi | Section B-B: screws from the back into front hex nuts |
+### Drawing sheets
+
+![Sheet 1: general arrangement](docs/sheets/1_general_arrangement.jpg)
+
+| Sheet 2: exploded view, parts list | Sheet 3: section A-A, knob, display, Pi |
 |---|---|
-| ![Section A-A](case/out/sections/1_section_A_knob_display_pi.png) | ![Section B-B](case/out/sections/2_section_B_screws_nuts.png) |
-| **Section C-C: the microSD card, out through the back** | **Back: vents, screw heads, the microSD hole** |
-| ![Section C-C](case/out/sections/3_section_C_microsd.png) | ![Back](docs/images/showcase_back.jpg) |
+| ![Sheet 2](docs/sheets/2_exploded_parts_list.jpg) | ![Sheet 3](docs/sheets/3_section_A.jpg) |
+| **Sheet 4: section B-B, screws from the back into front hex nuts** | **Sheet 5: section C-C, the microSD card out through the back** |
+| ![Sheet 4](docs/sheets/4_section_B.jpg) | ![Sheet 5](docs/sheets/5_section_C.jpg) |
 
 ## What it is for
 
@@ -55,8 +59,10 @@ The software is not part of this repo. If you'd like to know more about it, [ask
    shaders, soft studio light and a turntable animation that explodes the case and puts it back together. It was set
    up in Houdini Solaris / Karma, then ported one to one to Blender Cycles, which renders the published stills and
    video. Both scene files are in the repo.
-4. **Sections and measurements, in FreeCAD.** A FreeCAD script loads the STEP assembly, cuts the sections, paints
-   the cut faces and puts Draft dimensions on them, one view after another, saving each.
+4. **Drawing sheets.** The same Blender scene renders each sheet's view (sections cut with an exact boolean, the cut
+   faces hatched), and every dimension, callout and detail point is projected from CAD coordinates to the image.
+   A second script draws the sheet over it as vector art: frame and zones, dimensions, numbered callouts, key plan,
+   detail view, parts list, notes and title block ([`showcase/sheets/`](showcase/sheets/)).
 
 ## Build one
 
@@ -67,7 +73,7 @@ The software is not part of this repo. If you'd like to know more about it, [ask
 | Print files | [case/out/stl/](case/out/stl/) |
 | Dimensioned drawings, A3 at 1:1 | [case/out/drawings/case_drawings.pdf](case/out/drawings/case_drawings.pdf) |
 | CAD (STEP), each part and the assembly | [case/out/step/](case/out/step/) |
-| Dimensioned section views (FreeCAD) | [case/out/sections/](case/out/sections/), made by [case/freecad/sections.py](case/freecad/sections.py) |
+| Drawing sheets: arrangement, parts list, sections | [docs/sheets/](docs/sheets/), made by [showcase/sheets/](showcase/sheets/) |
 | Change a size and rebuild | `cd case && uv run python build.py --set case__wall=8` |
 
 The case: 181 × 140 × 37 mm, four printed layers (bezel, encoder strip, spacer, back shell), 14 M3 screws from the
@@ -76,17 +82,17 @@ back into hex nuts in the front, plus an optional desk stand.
 ## In this repo
 
 ```
-case/        parametric CAD (build123d): params.toml, build.py, tests, the generated STL / STEP / drawings,
-             and freecad/sections.py (the dimensioned section views)
-showcase/    the product render scene, for Blender and Houdini (the .blend, the .hipnc, the scripts that make them)
-docs/        BUILD.md and the images above
+case/        parametric CAD (build123d): params.toml, build.py, tests, the generated STL / STEP / drawings
+showcase/    the product render scene, for Blender and Houdini (the .blend, the .hipnc, the scripts that make them),
+             and sheets/ (the drawing sheets: spec.py, render.py, compose.py)
+docs/        BUILD.md, the drawing sheets, the images and the video above
 ```
 
 ## Licence
 
 - The case design, drawings, renders and images: [CC BY-SA 4.0](LICENSE-CC-BY-SA-4.0.txt). Build it, change it,
   share it, with credit, and share your changes under the same terms.
-- The code (`case/*.py`, `case/zcase/`, `showcase/*.py`, `showcase/*.sh`): [MIT](LICENSE).
+- The code (`case/*.py`, `case/zcase/`, `showcase/*.py`, `showcase/*.sh`, `showcase/sheets/*.py`): [MIT](LICENSE).
 - Not included: Raspberry Pi Ltd's Raspberry Pi 5 3D model (MIT, a free download, see
   [showcase/README.md](showcase/README.md)).
 

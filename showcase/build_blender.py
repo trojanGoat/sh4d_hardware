@@ -129,7 +129,7 @@ def material(name, spec, tex):
     return m
 
 
-def build():
+def build(save=True):
     scene_data = json.loads((BUILD / "scene.json").read_text())
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc = bpy.context.scene
@@ -245,6 +245,8 @@ def build():
     sc.render.image_settings.file_format = "PNG"
     sc.render.image_settings.color_depth = "8"
     sc.frame_set(1)
+    if not save:
+        return sc
     bpy.ops.wm.save_as_mainfile(filepath=str(HERE / "sh4d_case_showcase.blend"), relative_remap=True)
     bpy.ops.file.make_paths_relative()
     bpy.ops.wm.save_mainfile()

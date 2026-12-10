@@ -63,3 +63,25 @@ HOUDINI_AUTHOR="sh4d@studio" HOUDINI_USER_PREF_DIR=/tmp/prefs/houdini__HVER__ JO
 - **Animation**: `turntable` (spin), `lift` (out of the cradle when it is shown), `grp_*` (one per layer, staggered
   so the outer parts move first). Timings are at the top of each script. The Blender scene is built in Houdini's
   frame (Y up, 1 unit = 100 mm) under one empty, so every number matches.
+
+## Drawing sheets (`sheets/`)
+
+The five sheets in [`docs/sheets/`](../docs/sheets/): general arrangement, exploded view with the parts list, and
+sections A-A, B-B and C-C.
+
+- `spec.py`: what each sheet shows, as data: camera angle, the section cut, dimensions, callouts, detail
+  views, notes and the parts list, all in CAD millimetres.
+- `render.py`: builds the Blender scene (`build_blender.build(save=False)`), cuts the section with an exact boolean
+  (the cut faces get a hatched material tinted per part), frames the camera on the product, renders a transparent
+  image and writes where every dimension end and callout point lands in it (`render/sheets/<key>.json`).
+- `compose.py`: draws the sheet over the render as SVG and rasterises it with `rsvg-convert`: frame with zones,
+  dimensions with extension lines and arrowheads, numbered leader callouts, the key plan with the section line,
+  the enlarged detail circle, the parts list, notes and the title block.
+
+```bash
+blender -b -P showcase/sheets/render.py [-- 3_section_A ...]     # SH4D_SAMPLES=24 for drafts (default 192)
+python showcase/sheets/compose.py /tmp/sheets                      # needs Pillow and rsvg-convert (librsvg)
+```
+
+All five sheets take about 4 minutes on an RTX A4500. The published JPEGs are re-saved with Pillow so they carry
+no file metadata.
