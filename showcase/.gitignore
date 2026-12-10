@@ -1,0 +1,6 @@
+build/
+render/
+backup/
+*.hipnc.bak
+*.rat
+out/

@@ -1,0 +1,128 @@
+# sh4d rig case: every dimension that shapes the parts. Millimetres throughout.
+#
+# Coordinates: you face the screen. X to the right, Y up, Z towards you (right-handed, the usual
+# CAD front view). The front face is z = 0 and the case goes back to z = -depth. Depths below
+# ("z" ranges, layer thicknesses) are counted INTO the case from the front face, as positive
+# numbers. The origin is the centre of the display glass.
+# Change a value, run `uv run python build.py`, and every part, drawing and check follows.
+#
+# Defaults are the measured v004/v003 case (printed 2025-08/09) that fits the rig's display,
+# Pi 5 and 5-knob module, so a rebuild with these values fits the same hardware.
+
+[case]
+border_side = 8.0          # frame width left and right of the glass
+border_top = 8.0           # frame width above the glass
+border_bottom = 30.0       # band under the glass that carries the knobs
+corner_radius = 3.0        # outside corners, seen from the front (0 = square, as the v004 print)
+wall = 7.0                 # side walls of the spacer frame and back shell
+
+[layers]                   # the stack, front to back
+bezel = 4.0                # front plate
+encoder_strip = 3.0        # knob plate, sits in the spacer's bottom band right behind the bezel
+spacer = 15.0              # frame around the display back, the knob bodies and the module
+back = 18.0                # back shell
+back_skin = 2.0            # thickness of the back face (where the vents are)
+
+[display]                  # Raspberry Pi Touch Display (v1, 7", 800x480)
+glass_w = 165.0            # outline of the glass + metal frame that sits in the bezel window
+glass_h = 102.0
+thickness = 9.0            # glass to the back of the display's metal frame
+fit = 0.25                 # gap around the glass in the window and pocket
+standoff_pitch_x = 155.0   # the display's 4 round standoffs on its back (Pi mount side)
+standoff_pitch_y = 92.0
+standoff_dia = 7.0
+standoff_len = 7.0
+clamp_block = 16.0         # square pads in the spacer that press the display into the bezel
+
+[pi]                       # Raspberry Pi 5 on the display's back, ports to the left and the top
+board_w = 85.0
+board_h = 56.0
+center_x = 4.0             # board centre relative to the glass centre
+center_y = -5.0
+standoff_len = 9.0         # printed standoffs between the display and the Pi
+standoff_od = 6.0
+standoff_id = 2.9          # M2.5 pass-through
+# Port openings (measured from the v003 back shell)
+side_port_wall = "right"  # wall with the USB / Ethernet window, as you face the screen
+side_port_y = [-34.0, 22.0]     # USB / Ethernet window, bottom and top
+side_port_z = [13.0, 35.0]      # depth range it spans, from the front face
+top_port_x = [-40.5, 17.8]      # USB-C / HDMI window in the top wall, left and right
+top_port_z = [13.0, 27.5]
+board_depth = 15.5         # the board's underside, from the front face (measure: display back to board)
+sd_stub = 2.2              # how far a seated microSD card sticks out past the board edge (measure yours)
+
+[encoders]                 # EC11-type rotary encoders with push switch
+count = 5
+pitch = 34.65              # centre to centre
+y = -66.0                  # centre line (15 mm under the glass)
+bushing_hole = 7.1         # M7 threaded bushing
+knob_recess_dia = 15.8     # shallow pocket in the bezel around each knob
+knob_recess_depth = 1.75
+
+[fasteners]                # perimeter screws that hold the stack together (M3)
+inset = 4.5                # screw centre from the outside edge
+count_x = 6                # screws along the top and along the bottom edge (corners included)
+count_y = 5                # screws along each side edge (corners included)
+hole = 3.1                 # clearance hole
+head_dia = 6.3             # counterbore for the socket head, from the back
+nut_af = 5.5               # M3 hex nut across flats
+nut_fit = 0.13             # extra across flats for the nut pocket
+nut_h = 2.4
+nut_side = "front"         # "front": hex pockets open in the front face, the nuts show (as built)
+                           # "back": nuts trapped in the bezel's back face, nothing shows in front
+all_pockets = true         # a nut at every position on the front, also the 4 with no screw behind
+                           # (they cross a port window), so the front looks even (as built)
+nut_recess = 0.6           # "front" only: how far the nut sits below the front face
+front_skin = 1.0           # "back" only: bezel left in front of the hidden screw tips
+screw_length = 20.0        # ISO 4762 M3 x this; the counterbore depth follows from it
+min_floor = 1.5            # least material under a screw head (checked)
+boss_wall = 1.2            # material around each counterbore, where it meets the cavity
+
+[module]                   # MCP23017 knob-module board on two rails, left side
+hole_pitch_x = 21.0
+hole_pitch_y = 41.0
+center_x = -68.0
+center_y = -4.0
+pilot_hole = 2.0           # M2 self-tapping
+rail_w = 6.0
+rail_h = 7.0               # rail depth, up to the spacer's back face
+
+[cable_notch]              # slot through the top wall of the spacer for a cable
+enabled = true
+center_x = 60.5
+width = 12.0
+z = [9.0, 15.6]            # depth range
+
+[vents]                    # plus-shaped vents in the back over the Pi
+cols = 11
+rows = 7
+pitch_x = 8.9
+pitch_y = 9.7
+size = 6.4                 # arm tip to arm tip
+slot = 1.8                 # arm width
+
+[sd_access]                # hole in the back shell to pull the microSD card out with tweezers
+enabled = true
+margin = 2.0               # room round the card's slide-out path for the tweezer tips
+radius = 2.0               # corner radius of the hole
+
+[cradle]                   # desk stand: a channel the case's bottom edge drops into
+clearance = 0.5            # extra width of the channel over the case depth
+base_t = 8.0
+front_lip_h = 10.0
+front_lip_t = 6.0
+back_wall_h = 43.0
+back_wall_t = 4.0
+tail = 17.0                # base behind the back wall
+overhang = 12.5            # base beyond the case at each end
+gusset_r = 20.0            # curve from the back wall into the tail
+tilt_deg = 0.0             # lean the case back (0 = upright, as v002)
+label = "SH-4d"            # engraved on the cradle's front face; "" for none
+label_size = 6.0
+label_depth = 0.8
+cable_arches = 3           # arches through the back wall for cables (0 = none)
+arch_w = 30.0
+arch_h = 12.0
+
+[print]
+standoffs = 4              # Pi standoffs to print

@@ -1,0 +1,20 @@
+[project]
+name = "sh4d-case"
+version = "1.0.0"
+description = "Parametric 3D-printed case for the sh4d Raspberry Pi rig (display, Pi 5, 5-encoder module)"
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "build123d>=0.9",
+    "trimesh>=4",
+    "numpy",
+    "matplotlib",
+    "pytest",
+    "pyrender>=0.1.45",
+    "imageio>=2.38.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
