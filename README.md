@@ -5,11 +5,17 @@ A custom-built Raspberry Pi 5 with a 7" touchscreen and five knobs, in a 3D-prin
 software. This repo is the hardware: the case (print files, dimensioned drawings, parametric CAD), the knob module
 and how to build one.
 
-![The real unit](docs/images/real_unit.jpg)
+![The case, rendered](docs/images/showcase_front.jpg)
 
-| Exploded (from the CAD) | The microSD card comes out through the back |
+| The real unit | Exploded |
 |---|---|
-| ![Exploded](case/out/renders/exploded.png) | ![microSD access](case/out/renders/sd_access_closeup.png) |
+| ![The real unit](docs/images/real_unit.jpg) | ![Exploded](docs/images/showcase_exploded.jpg) |
+
+| Section A-A: knob, display, Pi | Section B-B: screws from the back into front hex nuts |
+|---|---|
+| ![Section A-A](case/out/sections/1_section_A_knob_display_pi.png) | ![Section B-B](case/out/sections/2_section_B_screws_nuts.png) |
+| **Section C-C: the microSD card, out through the back** | **Back: vents, screw heads, the microSD hole** |
+| ![Section C-C](case/out/sections/3_section_C_microsd.png) | ![Back](docs/images/showcase_back.jpg) |
 
 ## What it is for
 
@@ -43,9 +49,12 @@ The software is not part of this repo. If you'd like to know more about it, [ask
    the Pi, the knobs, the screws or each other, and writes the print files, STEP files and dimensioned drawings. Along
    the way it gained screw bosses, worked-out screw lengths, rounded corners, an accurate Raspberry Pi 5 (from
    Raspberry Pi's own 3D model) and a hole to take the microSD card out without opening the case.
-3. **Rendered for the showcase, back in Houdini.** The CAD exports straight into a Houdini Solaris / Karma studio scene
-   ([`showcase/`](showcase/README.md)): shaders, soft studio light and a turntable animation that explodes the case and
-   puts it back together.
+3. **Rendered for the showcase.** The CAD exports straight into a studio scene ([`showcase/`](showcase/README.md)):
+   shaders, soft studio light and a turntable animation that explodes the case and puts it back together. It was set
+   up in Houdini Solaris / Karma, then ported one to one to Blender Cycles, which renders the published stills and
+   video. Both scene files are in the repo.
+4. **Sections and measurements, in FreeCAD.** A FreeCAD script loads the STEP assembly, cuts the sections, paints
+   the cut faces and puts Draft dimensions on them, one view after another, saving each.
 
 ## Build one
 
@@ -56,6 +65,7 @@ The software is not part of this repo. If you'd like to know more about it, [ask
 | Print files | [case/out/stl/](case/out/stl/) |
 | Dimensioned drawings, A3 at 1:1 | [case/out/drawings/case_drawings.pdf](case/out/drawings/case_drawings.pdf) |
 | CAD (STEP), each part and the assembly | [case/out/step/](case/out/step/) |
+| Dimensioned section views (FreeCAD) | [case/out/sections/](case/out/sections/), made by [case/freecad/sections.py](case/freecad/sections.py) |
 | Change a size and rebuild | `cd case && uv run python build.py --set case__wall=8` |
 
 The case: 181 × 140 × 37 mm, four printed layers (bezel, encoder strip, spacer, back shell), 14 M3 screws from the
@@ -64,8 +74,9 @@ back into hex nuts in the front, plus an optional desk stand.
 ## In this repo
 
 ```
-case/        parametric CAD (build123d): params.toml, build.py, tests, and the generated STL / STEP / drawings
-showcase/    Houdini Solaris scene for the product renders (the .hipnc and the scripts that make it)
+case/        parametric CAD (build123d): params.toml, build.py, tests, the generated STL / STEP / drawings,
+             and freecad/sections.py (the dimensioned section views)
+showcase/    the product render scene, for Blender and Houdini (the .blend, the .hipnc, the scripts that make them)
 docs/        BUILD.md and the images above
 ```
 

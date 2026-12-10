@@ -4,3 +4,4 @@ backup/
 *.hipnc.bak
 *.rat
 out/
+*.blend1
