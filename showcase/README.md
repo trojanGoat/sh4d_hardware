@@ -16,7 +16,7 @@ The same scene exists twice, built from the same data (`build/scene.json`) with 
 Both tone-map with ACES 2.0 SDR (Rec.709). Blender uses it when its OCIO config has that view (Blender 5's
 does), otherwise AgX.
 
-The video and stills are made by `finish.sh` into `out/` and are not kept in git: `sh4d_case_turntable.mp4` /
+The video and stills are made by `finish.sh` into `out/` (the published video is copied to `docs/media/`): `sh4d_case_turntable.mp4` /
 `.webm` (30 fps, loops seamlessly), `assembled_front.png`, `assembled_back.png`, `exploded.png`.
 
 ## Rebuild

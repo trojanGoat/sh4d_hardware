@@ -5,7 +5,9 @@ A custom-built Raspberry Pi 5 with a 7" touchscreen and five knobs, in a 3D-prin
 software. This repo is the hardware: the case (print files, dimensioned drawings, parametric CAD), the knob module
 and how to build one.
 
-![The case, rendered](docs/images/showcase_front.jpg)
+[![The case: turntable, exploded and back together](docs/media/sh4d_case_turntable_preview.webp)](docs/media/sh4d_case_turntable.mp4)
+
+<sub>Click for the full 1080p video ([MP4](docs/media/sh4d_case_turntable.mp4)). Rendered in Blender Cycles from the CAD.</sub>
 
 | The real unit | Exploded |
 |---|---|
